@@ -1,0 +1,32 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="MediaTech AppForge"
+           Manufacturer="MediaTech"
+           Version="1.0.0"
+           UpgradeCode="40992d3f-74c5-4f76-a260-425d62d792c2">
+
+    <MajorUpgrade DowngradeErrorMessage="Une version plus rÃ©cente est dÃ©jÃ  installÃ©e." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MediaTech AppForge" />
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Files Include="publish\**" Directory="INSTALLFOLDER">
+        <Exclude Files="publish\MediaTech_AppForge.exe" />
+      </Files>
+
+      <Component Directory="INSTALLFOLDER">
+        <File Source="publish\MediaTech_AppForge.exe">
+          <Shortcut Directory="ProgramMenuFolder" Name="MediaTech AppForge"
+                    WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Directory="DesktopFolder" Name="MediaTech AppForge"
+                    WorkingDirectory="INSTALLFOLDER" />
+        </File>
+      </Component>
+    </Feature>
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+  </Package>
+</Wix>

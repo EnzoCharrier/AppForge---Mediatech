@@ -3,4 +3,9 @@
 bin/
 obj/
 *.zip
+publish/
+*.msi
+*.wixpdb
+*.user
+MediaTech_Setup/Debug/
 "@ | Out-File -Encoding utf8 .gitignore

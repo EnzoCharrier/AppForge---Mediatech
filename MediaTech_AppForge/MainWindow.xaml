@@ -4,9 +4,63 @@
         xmlns:v="clr-namespace:MediaTech_AppForge.Views"
         Title="Média-Tech"
         Height="720" Width="1200" MinHeight="500" MinWidth="940"
-        FontFamily="Segoe UI" Background="{StaticResource PageBg}">
+        WindowStyle="None" WindowState="Maximized"
+        FontFamily="Segoe UI" Background="{StaticResource PageBg}"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        StateChanged="Window_StateChanged"
+        PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown"
+        PreviewMouseLeftButtonUp="Window_PreviewMouseLeftButtonUp"
+        PreviewMouseMove="Window_PreviewMouseMove">
 
-    <Grid Background="{StaticResource PageBg}">
+    <!-- Pas de barre de titre : le glisser / double-clic du haut est géré dans le code-behind (zone de 64 px) -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Boutons réduire / agrandir / fermer : la couleur de survol vient de BorderBrush -->
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#33808080"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CaptionCloseButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Setter Property="BorderBrush" Value="#E81123"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{StaticResource PageBg}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="240"/>
             <ColumnDefinition Width="*" MinWidth="360"/>
@@ -85,5 +139,13 @@
 
         <!-- CONTENU : la page affichée change selon la navigation -->
         <ContentControl x:Name="MainContent" Grid.Column="1"/>
+
+        <!-- BOUTONS DE FENÊTRE (sans barre de titre) -->
+        <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Top">
+            <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" ToolTip="Réduire" Click="Minimize_Click"/>
+            <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE923;" ToolTip="Agrandir" Click="Maximize_Click"/>
+            <Button Style="{StaticResource CaptionCloseButton}" Content="&#xE8BB;" ToolTip="Fermer" Click="Close_Click"/>
+        </StackPanel>
     </Grid>
 </Window>
